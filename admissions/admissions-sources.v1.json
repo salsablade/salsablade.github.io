@@ -1,0 +1,490 @@
+{
+  "schema_version": "1.0",
+  "snapshot_on": "2027-01-01",
+  "sources": [
+    {
+      "id": "program.uc3m-ai-leganes",
+      "url": "https://www.uc3m.es/bachelor-degree/artificial-intelligence",
+      "kind": "program",
+      "scope": {
+        "program_ids": [
+          "uc3m-ai-leganes"
+        ]
+      },
+      "watch": [
+        "curriculum",
+        "degree_status",
+        "campus",
+        "language",
+        "language_evidence",
+        "duration",
+        "ects",
+        "places",
+        "competition",
+        "admission_requirements",
+        "track_availability"
+      ]
+    },
+    {
+      "id": "program.uc3m-data-leganes",
+      "url": "https://www.uc3m.es/bachelor-degree/data-science",
+      "kind": "program",
+      "scope": {
+        "program_ids": [
+          "uc3m-data-leganes"
+        ]
+      },
+      "watch": [
+        "curriculum",
+        "degree_status",
+        "campus",
+        "language",
+        "language_evidence",
+        "duration",
+        "ects",
+        "places",
+        "competition",
+        "admission_requirements",
+        "track_availability"
+      ]
+    },
+    {
+      "id": "program.uc3m-cse-leganes",
+      "url": "https://www.uc3m.es/bachelor-degree/computer-science",
+      "kind": "program",
+      "scope": {
+        "program_ids": [
+          "uc3m-cse-leganes"
+        ]
+      },
+      "watch": [
+        "curriculum",
+        "degree_status",
+        "campus",
+        "language",
+        "language_evidence",
+        "duration",
+        "ects",
+        "places",
+        "competition",
+        "admission_requirements",
+        "track_availability"
+      ]
+    },
+    {
+      "id": "program.uc3m-mathcomp-leganes",
+      "url": "https://uc3m.es/bachelor-degree/mathematics-computing",
+      "kind": "program",
+      "scope": {
+        "program_ids": [
+          "uc3m-mathcomp-leganes"
+        ]
+      },
+      "watch": [
+        "curriculum",
+        "degree_status",
+        "campus",
+        "language",
+        "language_evidence",
+        "duration",
+        "ects",
+        "places",
+        "competition",
+        "admission_requirements",
+        "track_availability"
+      ]
+    },
+    {
+      "id": "program.uc3m-internet-cyber-leganes",
+      "url": "https://www.uc3m.es/bachelor-degree/telematics",
+      "kind": "program",
+      "scope": {
+        "program_ids": [
+          "uc3m-internet-cyber-leganes"
+        ]
+      },
+      "watch": [
+        "curriculum",
+        "degree_status",
+        "campus",
+        "language",
+        "language_evidence",
+        "duration",
+        "ects",
+        "places",
+        "competition",
+        "admission_requirements",
+        "track_availability"
+      ]
+    },
+    {
+      "id": "program.ie-csai",
+      "url": "https://www.ie.edu/university/studies/academic-programs/bachelor-computer-science-artificial-intelligence/",
+      "kind": "program",
+      "scope": {
+        "program_ids": [
+          "ie-csai"
+        ]
+      },
+      "watch": [
+        "curriculum",
+        "degree_status",
+        "campus",
+        "language",
+        "language_evidence",
+        "duration",
+        "ects",
+        "places",
+        "competition",
+        "admission_requirements",
+        "track_availability"
+      ]
+    },
+    {
+      "id": "program.ie-data-business",
+      "url": "https://www.ie.edu/university/studies/academic-programs/bachelor-data-business-analytics/",
+      "kind": "program",
+      "scope": {
+        "program_ids": [
+          "ie-data-business"
+        ]
+      },
+      "watch": [
+        "curriculum",
+        "degree_status",
+        "campus",
+        "language",
+        "language_evidence",
+        "duration",
+        "ects",
+        "places",
+        "competition",
+        "admission_requirements",
+        "track_availability"
+      ]
+    },
+    {
+      "id": "program.uem-cyber-english",
+      "url": "https://universidadeuropea.com/en/degree-cybersecurity-madrid/",
+      "kind": "program",
+      "scope": {
+        "program_ids": [
+          "uem-cyber-english"
+        ]
+      },
+      "watch": [
+        "curriculum",
+        "degree_status",
+        "campus",
+        "language",
+        "language_evidence",
+        "duration",
+        "ects",
+        "places",
+        "competition",
+        "admission_requirements",
+        "track_availability"
+      ]
+    },
+    {
+      "id": "program.uem-computer-english",
+      "url": "https://universidadeuropea.com/en/degree-computer-engineering-madrid/",
+      "kind": "program",
+      "scope": {
+        "program_ids": [
+          "uem-computer-english"
+        ]
+      },
+      "watch": [
+        "curriculum",
+        "degree_status",
+        "campus",
+        "language",
+        "language_evidence",
+        "duration",
+        "ects",
+        "places",
+        "competition",
+        "admission_requirements",
+        "track_availability"
+      ]
+    },
+    {
+      "id": "uc3m.cutoffs",
+      "url": "https://www.uc3m.es/bachelor-degree/admission/cutt-off-grades",
+      "kind": "historical_results",
+      "scope": {
+        "institution_ids": [
+          "uc3m"
+        ]
+      },
+      "watch": [
+        "cutoff",
+        "round",
+        "academic_year",
+        "admission_group",
+        "campus"
+      ]
+    },
+    {
+      "id": "uc3m.fees",
+      "url": "https://www.uc3m.es/bachelor-degree/admission/application/enrollment/prices/non-eu",
+      "kind": "fees",
+      "scope": {
+        "institution_ids": [
+          "uc3m"
+        ]
+      },
+      "watch": [
+        "tuition",
+        "fee_category",
+        "academic_year",
+        "fees_extra"
+      ]
+    },
+    {
+      "id": "uc3m.weights",
+      "url": "https://www.uc3m.es/bachelor-degree/admission/application/weighting-factors",
+      "kind": "weight_publication_index",
+      "scope": {
+        "institution_ids": [
+          "uc3m"
+        ]
+      },
+      "watch": [
+        "pce_subject_weights",
+        "academic_year",
+        "new_official_pdf"
+      ]
+    },
+    {
+      "id": "uc3m.general",
+      "url": "https://www.uc3m.es/bachelor-degree/admission/application/international-students/non-european",
+      "kind": "admission",
+      "scope": {
+        "institution_ids": [
+          "uc3m"
+        ]
+      },
+      "watch": [
+        "route",
+        "pce_required",
+        "modality",
+        "score_formula",
+        "recognition"
+      ]
+    },
+    {
+      "id": "uc3m.language",
+      "url": "https://www.uc3m.es/bachelor-degree/admission/application/language-requirements",
+      "kind": "admission",
+      "scope": {
+        "institution_ids": [
+          "uc3m"
+        ]
+      },
+      "watch": [
+        "language_certificates",
+        "degree_language"
+      ]
+    },
+    {
+      "id": "uc3m.early",
+      "url": "https://www.uc3m.es/bachelor-degree/admission/application/international-students/early-admission",
+      "kind": "early_route",
+      "scope": {
+        "institution_ids": [
+          "uc3m"
+        ]
+      },
+      "watch": [
+        "assessment",
+        "application_deadline",
+        "language_evidence",
+        "eligibility"
+      ]
+    },
+    {
+      "id": "madrid.registration",
+      "url": "https://www.comunidad.madrid/educacion/solicitud-plaza-universitaria-preinscripcion",
+      "kind": "public_preregistration",
+      "scope": {
+        "institution_ids": [
+          "uc3m"
+        ]
+      },
+      "watch": [
+        "application_deadline",
+        "official_documents",
+        "admissions_rounds"
+      ]
+    },
+    {
+      "id": "uned.subjects",
+      "url": "https://unedasiss.uned.es/oferta_asignaturas?idioma=es",
+      "kind": "exam_catalog",
+      "scope": {
+        "institution_ids": [
+          "uc3m"
+        ]
+      },
+      "watch": [
+        "pce_subjects",
+        "exam_answer_language",
+        "exam_format",
+        "sample_papers",
+        "grading_rules"
+      ]
+    },
+    {
+      "id": "uned.sessions",
+      "url": "https://unedasiss.uned.es/convocatorias?idioma=es",
+      "kind": "exam_sessions",
+      "scope": {
+        "institution_ids": [
+          "uc3m"
+        ]
+      },
+      "watch": [
+        "exam_dates",
+        "exam_centers",
+        "result_dates",
+        "appeals"
+      ]
+    },
+    {
+      "id": "uned.dates",
+      "url": "https://unedasiss.uned.es/fechas_clave?idioma=es",
+      "kind": "exam_registration",
+      "scope": {
+        "institution_ids": [
+          "uc3m"
+        ]
+      },
+      "watch": [
+        "pce_registration",
+        "documents_deadlines"
+      ]
+    },
+    {
+      "id": "uned.faq",
+      "url": "https://unedasiss.uned.es/faqs",
+      "kind": "accreditation",
+      "scope": {
+        "institution_ids": [
+          "uc3m"
+        ]
+      },
+      "watch": [
+        "credential_validity",
+        "exam_result_validity",
+        "modality"
+      ]
+    },
+    {
+      "id": "minedu.recognition",
+      "url": "https://www.educacionfpydeportes.gob.es/servicios-al-ciudadano/catalogo/general/05/051270/ficha/051270.html",
+      "kind": "recognition",
+      "scope": {
+        "institution_ids": [
+          "uc3m",
+          "ie",
+          "uem"
+        ]
+      },
+      "watch": [
+        "homologacion",
+        "translations",
+        "document_legalization",
+        "documents",
+        "applicable_route"
+      ]
+    },
+    {
+      "id": "ie.rounds",
+      "url": "https://www.ie.edu/university/admission/admission-process/admissions-rounds/",
+      "kind": "rounds",
+      "scope": {
+        "institution_ids": [
+          "ie"
+        ]
+      },
+      "watch": [
+        "application_deadlines",
+        "round_scope",
+        "decision_dates"
+      ]
+    },
+    {
+      "id": "ie.freshmen",
+      "url": "https://www.ie.edu/university/admission/access-to-university/freshmen-students/",
+      "kind": "admission",
+      "scope": {
+        "institution_ids": [
+          "ie"
+        ]
+      },
+      "watch": [
+        "requirements",
+        "recognized_qualifications",
+        "documents"
+      ]
+    },
+    {
+      "id": "uem.international",
+      "url": "https://universidadeuropea.com/en/admission-finance/admissions-process/campus-degree-international-education-systems/",
+      "kind": "admission",
+      "scope": {
+        "institution_ids": [
+          "uem"
+        ]
+      },
+      "watch": [
+        "assessment",
+        "interview",
+        "language_evidence",
+        "fees",
+        "documents",
+        "application_deadlines"
+      ]
+    },
+    {
+      "id": "fees.ie-csai",
+      "url": "https://www.ie.edu/university/studies/academic-programs/bachelor-computer-science-artificial-intelligence/admissions-fees/",
+      "kind": "admission_and_fees",
+      "scope": {
+        "program_ids": [
+          "ie-csai"
+        ]
+      },
+      "watch": [
+        "tuition",
+        "fees_extra",
+        "admission_test",
+        "math_assessment",
+        "language_evidence",
+        "financial_aid",
+        "application_rounds"
+      ]
+    },
+    {
+      "id": "fees.ie-data-business",
+      "url": "https://www.ie.edu/university/studies/academic-programs/bachelor-data-business-analytics/admissions-fees/",
+      "kind": "admission_and_fees",
+      "scope": {
+        "program_ids": [
+          "ie-data-business"
+        ]
+      },
+      "watch": [
+        "tuition",
+        "fees_extra",
+        "admission_test",
+        "math_assessment",
+        "language_evidence",
+        "financial_aid",
+        "application_rounds"
+      ]
+    }
+  ]
+}

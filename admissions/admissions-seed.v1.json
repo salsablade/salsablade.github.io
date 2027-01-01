@@ -1,0 +1,996 @@
+{
+  "schema_version": "1.0",
+  "snapshot_on": "2027-01-01",
+  "target_academic_year": "2028/29",
+  "shortlist_origin": "UC3M_IT_2028_A_B_options.docx, декабрь 2026; планы A/B — личное распределение, не оценка университета",
+  "registry_file": "admissions-sources.v1.json",
+  "institutions": [
+    {
+      "id": "uc3m",
+      "name": "Universidad Carlos III de Madrid",
+      "sector": "public"
+    },
+    {
+      "id": "ie",
+      "name": "IE University",
+      "sector": "private"
+    },
+    {
+      "id": "uem",
+      "name": "Universidad Europea de Madrid",
+      "sector": "private"
+    }
+  ],
+  "programs": [
+    {
+      "id": "uc3m-ai-leganes",
+      "institution_id": "uc3m",
+      "plan": "A",
+      "title": "Artificial Intelligence",
+      "shortlist_campus": "Leganés",
+      "shortlist_track": "English",
+      "admission_code": "528",
+      "shortlist_summary_ru": "Программирование, линейная алгебра, статистика, машинное обучение, компьютерное зрение и обработка языка."
+    },
+    {
+      "id": "uc3m-data-leganes",
+      "institution_id": "uc3m",
+      "plan": "B1",
+      "title": "Data Science and Engineering",
+      "shortlist_campus": "Leganés",
+      "shortlist_track": "English",
+      "admission_code": "524",
+      "shortlist_summary_ru": "Математика, статистика, программирование, базы данных, телекоммуникации и распределённые вычисления."
+    },
+    {
+      "id": "uc3m-cse-leganes",
+      "institution_id": "uc3m",
+      "plan": "B2",
+      "title": "Computer Science and Engineering",
+      "shortlist_campus": "Leganés",
+      "shortlist_track": "Bilingual",
+      "admission_code": "514",
+      "shortlist_summary_ru": "Алгоритмы, архитектура компьютеров, операционные системы, базы данных и разработка ПО."
+    },
+    {
+      "id": "uc3m-mathcomp-leganes",
+      "institution_id": "uc3m",
+      "plan": "B3",
+      "title": "Mathematics and Computing",
+      "shortlist_campus": "Leganés",
+      "shortlist_track": "English",
+      "admission_code": "526",
+      "shortlist_summary_ru": "Математический анализ, алгебра, алгоритмы, численные методы и моделирование."
+    },
+    {
+      "id": "uc3m-internet-cyber-leganes",
+      "institution_id": "uc3m",
+      "plan": "B4",
+      "title": "Internet Engineering · Cybersecurity Track",
+      "shortlist_campus": "Leganés",
+      "shortlist_track": "Bilingual",
+      "admission_code": "521",
+      "shortlist_summary_ru": "Сети и интернет-сервисы, распределённые системы; отдельный трек кибербезопасности."
+    },
+    {
+      "id": "ie-csai",
+      "institution_id": "ie",
+      "plan": "A",
+      "title": "Computer Science and Artificial Intelligence",
+      "shortlist_campus": "Madrid / Segovia",
+      "shortlist_track": "English",
+      "shortlist_summary_ru": "Разработка ПО, архитектура систем, робототехника и машинное обучение."
+    },
+    {
+      "id": "ie-data-business",
+      "institution_id": "ie",
+      "plan": "B",
+      "title": "Data and Business Analytics",
+      "shortlist_campus": "Madrid / Segovia",
+      "shortlist_track": "English",
+      "shortlist_summary_ru": "Программирование и статистика, аналитика данных и практика принятия бизнес-решений."
+    },
+    {
+      "id": "uem-cyber-english",
+      "institution_id": "uem",
+      "plan": "A",
+      "title": "Cybersecurity",
+      "shortlist_campus": "Villaviciosa de Odón",
+      "shortlist_track": "English track",
+      "shortlist_summary_ru": "Сети, операционные системы, управление рисками и защита информационных систем."
+    },
+    {
+      "id": "uem-computer-english",
+      "institution_id": "uem",
+      "plan": "B",
+      "title": "Computer Engineering",
+      "shortlist_campus": "Villaviciosa de Odón",
+      "shortlist_track": "English track",
+      "shortlist_summary_ru": "Математика, вычислительные системы, базы данных, ИИ и разработка ПО."
+    }
+  ],
+  "tracked_fields": [
+    "program_status",
+    "curriculum",
+    "campus",
+    "teaching_language",
+    "language_certificate",
+    "english_track_availability",
+    "duration_years",
+    "ects",
+    "admission_route",
+    "required_exams",
+    "recommended_exams",
+    "subject_weights",
+    "exam_instruction_language",
+    "exam_answer_language",
+    "exam_format",
+    "sample_paper",
+    "exam_center",
+    "exam_registration",
+    "exam_date",
+    "accreditation",
+    "homologacion",
+    "documents",
+    "application_deadline",
+    "decision_date",
+    "tuition",
+    "extra_fees",
+    "places",
+    "applicants_per_place",
+    "historical_cutoff",
+    "scholarships"
+  ],
+  "observations": [
+    {
+      "id": "uc3m-ai-leganes.duration_years",
+      "program_id": "uc3m-ai-leganes",
+      "field": "duration_years",
+      "value": 4,
+      "unit": "years",
+      "source_id": "program.uc3m-ai-leganes",
+      "locator": "Degree header and campus language notes",
+      "scope": "program",
+      "period": {
+        "kind": "undated_profile",
+        "academic_year": null
+      },
+      "checked_on": "2027-01-01"
+    },
+    {
+      "id": "uc3m-ai-leganes.ects",
+      "program_id": "uc3m-ai-leganes",
+      "field": "ects",
+      "value": 240,
+      "unit": "ECTS",
+      "source_id": "program.uc3m-ai-leganes",
+      "locator": "Degree header and campus language notes",
+      "scope": "program",
+      "period": {
+        "kind": "undated_profile",
+        "academic_year": null
+      },
+      "checked_on": "2027-01-01"
+    },
+    {
+      "id": "uc3m-ai-leganes.teaching_language",
+      "program_id": "uc3m-ai-leganes",
+      "field": "teaching_language",
+      "value": "English",
+      "unit": "track",
+      "source_id": "program.uc3m-ai-leganes",
+      "locator": "Degree header and campus language notes",
+      "scope": "chosen_track",
+      "period": {
+        "kind": "undated_profile",
+        "academic_year": null
+      },
+      "checked_on": "2027-01-01"
+    },
+    {
+      "id": "uc3m-ai-leganes.campus",
+      "program_id": "uc3m-ai-leganes",
+      "field": "campus",
+      "value": "Leganés",
+      "unit": "location",
+      "source_id": "program.uc3m-ai-leganes",
+      "locator": "Degree header and campus language notes",
+      "scope": "program",
+      "period": {
+        "kind": "undated_profile",
+        "academic_year": null
+      },
+      "checked_on": "2027-01-01"
+    },
+    {
+      "id": "uc3m-ai-leganes.historical_cutoff",
+      "program_id": "uc3m-ai-leganes",
+      "field": "historical_cutoff",
+      "value": "11.629",
+      "unit": "points_out_of_14",
+      "source_id": "uc3m.cutoffs",
+      "locator": "Table: code 528, group 1, first deadline",
+      "scope": "group_1_first_deadline",
+      "period": {
+        "kind": "academic_year",
+        "academic_year": "2026/27"
+      },
+      "checked_on": "2027-01-01",
+      "note": "Исторический результат группы, не требование 2028/29."
+    },
+    {
+      "id": "uc3m-ai-leganes.tuition",
+      "program_id": "uc3m-ai-leganes",
+      "field": "tuition",
+      "value": "7714.20",
+      "unit": "EUR",
+      "source_id": "uc3m.fees",
+      "locator": "Enrollment fees for International Students 2026/27: type listed for this degree; total price of 60 credits, first enrolment",
+      "scope": "non_EU_without_resident_status_first_enrolment_60ECTS",
+      "period": {
+        "kind": "academic_year",
+        "academic_year": "2026/27"
+      },
+      "checked_on": "2027-01-01",
+      "note": "Без административного сбора, страхования и открытия дела. Категорию абитуриента нужно подтвердить."
+    },
+    {
+      "id": "uc3m-ai-leganes.exam_answer_language",
+      "program_id": "uc3m-ai-leganes",
+      "field": "exam_answer_language",
+      "value": "Spanish",
+      "unit": "language",
+      "source_id": "uned.subjects",
+      "locator": "PCE 2027: language of answers; foreign language test exception",
+      "scope": "ordinary_PCE_non_foreign_language",
+      "period": {
+        "kind": "exam_year",
+        "exam_year": 2027,
+        "academic_year": null
+      },
+      "checked_on": "2027-01-01",
+      "note": "Только PCE 2027; не правило IE/UEM, не язык обучения и не подтверждение PCE 2028."
+    },
+    {
+      "id": "uc3m-data-leganes.duration_years",
+      "program_id": "uc3m-data-leganes",
+      "field": "duration_years",
+      "value": 4,
+      "unit": "years",
+      "source_id": "program.uc3m-data-leganes",
+      "locator": "Degree header and campus language notes",
+      "scope": "program",
+      "period": {
+        "kind": "undated_profile",
+        "academic_year": null
+      },
+      "checked_on": "2027-01-01"
+    },
+    {
+      "id": "uc3m-data-leganes.ects",
+      "program_id": "uc3m-data-leganes",
+      "field": "ects",
+      "value": 240,
+      "unit": "ECTS",
+      "source_id": "program.uc3m-data-leganes",
+      "locator": "Degree header and campus language notes",
+      "scope": "program",
+      "period": {
+        "kind": "undated_profile",
+        "academic_year": null
+      },
+      "checked_on": "2027-01-01"
+    },
+    {
+      "id": "uc3m-data-leganes.teaching_language",
+      "program_id": "uc3m-data-leganes",
+      "field": "teaching_language",
+      "value": "English",
+      "unit": "track",
+      "source_id": "program.uc3m-data-leganes",
+      "locator": "Degree header and campus language notes",
+      "scope": "chosen_track",
+      "period": {
+        "kind": "undated_profile",
+        "academic_year": null
+      },
+      "checked_on": "2027-01-01"
+    },
+    {
+      "id": "uc3m-data-leganes.campus",
+      "program_id": "uc3m-data-leganes",
+      "field": "campus",
+      "value": "Leganés",
+      "unit": "location",
+      "source_id": "program.uc3m-data-leganes",
+      "locator": "Degree header and campus language notes",
+      "scope": "program",
+      "period": {
+        "kind": "undated_profile",
+        "academic_year": null
+      },
+      "checked_on": "2027-01-01"
+    },
+    {
+      "id": "uc3m-data-leganes.historical_cutoff",
+      "program_id": "uc3m-data-leganes",
+      "field": "historical_cutoff",
+      "value": "11.677",
+      "unit": "points_out_of_14",
+      "source_id": "uc3m.cutoffs",
+      "locator": "Table: code 524, group 1, first deadline",
+      "scope": "group_1_first_deadline",
+      "period": {
+        "kind": "academic_year",
+        "academic_year": "2026/27"
+      },
+      "checked_on": "2027-01-01",
+      "note": "Исторический результат группы, не требование 2028/29."
+    },
+    {
+      "id": "uc3m-data-leganes.tuition",
+      "program_id": "uc3m-data-leganes",
+      "field": "tuition",
+      "value": "7714.20",
+      "unit": "EUR",
+      "source_id": "uc3m.fees",
+      "locator": "Enrollment fees for International Students 2026/27: type listed for this degree; total price of 60 credits, first enrolment",
+      "scope": "non_EU_without_resident_status_first_enrolment_60ECTS",
+      "period": {
+        "kind": "academic_year",
+        "academic_year": "2026/27"
+      },
+      "checked_on": "2027-01-01",
+      "note": "Без административного сбора, страхования и открытия дела. Категорию абитуриента нужно подтвердить."
+    },
+    {
+      "id": "uc3m-data-leganes.exam_answer_language",
+      "program_id": "uc3m-data-leganes",
+      "field": "exam_answer_language",
+      "value": "Spanish",
+      "unit": "language",
+      "source_id": "uned.subjects",
+      "locator": "PCE 2027: language of answers; foreign language test exception",
+      "scope": "ordinary_PCE_non_foreign_language",
+      "period": {
+        "kind": "exam_year",
+        "exam_year": 2027,
+        "academic_year": null
+      },
+      "checked_on": "2027-01-01",
+      "note": "Только PCE 2027; не правило IE/UEM, не язык обучения и не подтверждение PCE 2028."
+    },
+    {
+      "id": "uc3m-cse-leganes.duration_years",
+      "program_id": "uc3m-cse-leganes",
+      "field": "duration_years",
+      "value": 4,
+      "unit": "years",
+      "source_id": "program.uc3m-cse-leganes",
+      "locator": "Degree header and campus language notes",
+      "scope": "program",
+      "period": {
+        "kind": "undated_profile",
+        "academic_year": null
+      },
+      "checked_on": "2027-01-01"
+    },
+    {
+      "id": "uc3m-cse-leganes.ects",
+      "program_id": "uc3m-cse-leganes",
+      "field": "ects",
+      "value": 240,
+      "unit": "ECTS",
+      "source_id": "program.uc3m-cse-leganes",
+      "locator": "Degree header and campus language notes",
+      "scope": "program",
+      "period": {
+        "kind": "undated_profile",
+        "academic_year": null
+      },
+      "checked_on": "2027-01-01"
+    },
+    {
+      "id": "uc3m-cse-leganes.teaching_language",
+      "program_id": "uc3m-cse-leganes",
+      "field": "teaching_language",
+      "value": "Bilingual",
+      "unit": "track",
+      "source_id": "program.uc3m-cse-leganes",
+      "locator": "Degree header and campus language notes",
+      "scope": "chosen_track",
+      "period": {
+        "kind": "undated_profile",
+        "academic_year": null
+      },
+      "checked_on": "2027-01-01"
+    },
+    {
+      "id": "uc3m-cse-leganes.campus",
+      "program_id": "uc3m-cse-leganes",
+      "field": "campus",
+      "value": "Leganés",
+      "unit": "location",
+      "source_id": "program.uc3m-cse-leganes",
+      "locator": "Degree header and campus language notes",
+      "scope": "program",
+      "period": {
+        "kind": "undated_profile",
+        "academic_year": null
+      },
+      "checked_on": "2027-01-01"
+    },
+    {
+      "id": "uc3m-cse-leganes.historical_cutoff",
+      "program_id": "uc3m-cse-leganes",
+      "field": "historical_cutoff",
+      "value": "11.275",
+      "unit": "points_out_of_14",
+      "source_id": "uc3m.cutoffs",
+      "locator": "Table: code 514, group 1, first deadline",
+      "scope": "group_1_first_deadline",
+      "period": {
+        "kind": "academic_year",
+        "academic_year": "2026/27"
+      },
+      "checked_on": "2027-01-01",
+      "note": "Исторический результат группы, не требование 2028/29."
+    },
+    {
+      "id": "uc3m-cse-leganes.tuition",
+      "program_id": "uc3m-cse-leganes",
+      "field": "tuition",
+      "value": "7714.20",
+      "unit": "EUR",
+      "source_id": "uc3m.fees",
+      "locator": "Enrollment fees for International Students 2026/27: type listed for this degree; total price of 60 credits, first enrolment",
+      "scope": "non_EU_without_resident_status_first_enrolment_60ECTS",
+      "period": {
+        "kind": "academic_year",
+        "academic_year": "2026/27"
+      },
+      "checked_on": "2027-01-01",
+      "note": "Без административного сбора, страхования и открытия дела. Категорию абитуриента нужно подтвердить."
+    },
+    {
+      "id": "uc3m-cse-leganes.exam_answer_language",
+      "program_id": "uc3m-cse-leganes",
+      "field": "exam_answer_language",
+      "value": "Spanish",
+      "unit": "language",
+      "source_id": "uned.subjects",
+      "locator": "PCE 2027: language of answers; foreign language test exception",
+      "scope": "ordinary_PCE_non_foreign_language",
+      "period": {
+        "kind": "exam_year",
+        "exam_year": 2027,
+        "academic_year": null
+      },
+      "checked_on": "2027-01-01",
+      "note": "Только PCE 2027; не правило IE/UEM, не язык обучения и не подтверждение PCE 2028."
+    },
+    {
+      "id": "uc3m-mathcomp-leganes.duration_years",
+      "program_id": "uc3m-mathcomp-leganes",
+      "field": "duration_years",
+      "value": 4,
+      "unit": "years",
+      "source_id": "program.uc3m-mathcomp-leganes",
+      "locator": "Degree header and campus language notes",
+      "scope": "program",
+      "period": {
+        "kind": "undated_profile",
+        "academic_year": null
+      },
+      "checked_on": "2027-01-01"
+    },
+    {
+      "id": "uc3m-mathcomp-leganes.ects",
+      "program_id": "uc3m-mathcomp-leganes",
+      "field": "ects",
+      "value": 240,
+      "unit": "ECTS",
+      "source_id": "program.uc3m-mathcomp-leganes",
+      "locator": "Degree header and campus language notes",
+      "scope": "program",
+      "period": {
+        "kind": "undated_profile",
+        "academic_year": null
+      },
+      "checked_on": "2027-01-01"
+    },
+    {
+      "id": "uc3m-mathcomp-leganes.teaching_language",
+      "program_id": "uc3m-mathcomp-leganes",
+      "field": "teaching_language",
+      "value": "English",
+      "unit": "track",
+      "source_id": "program.uc3m-mathcomp-leganes",
+      "locator": "Degree header and campus language notes",
+      "scope": "chosen_track",
+      "period": {
+        "kind": "undated_profile",
+        "academic_year": null
+      },
+      "checked_on": "2027-01-01"
+    },
+    {
+      "id": "uc3m-mathcomp-leganes.campus",
+      "program_id": "uc3m-mathcomp-leganes",
+      "field": "campus",
+      "value": "Leganés",
+      "unit": "location",
+      "source_id": "program.uc3m-mathcomp-leganes",
+      "locator": "Degree header and campus language notes",
+      "scope": "program",
+      "period": {
+        "kind": "undated_profile",
+        "academic_year": null
+      },
+      "checked_on": "2027-01-01"
+    },
+    {
+      "id": "uc3m-mathcomp-leganes.historical_cutoff",
+      "program_id": "uc3m-mathcomp-leganes",
+      "field": "historical_cutoff",
+      "value": "12.370",
+      "unit": "points_out_of_14",
+      "source_id": "uc3m.cutoffs",
+      "locator": "Table: code 526, group 1, first deadline",
+      "scope": "group_1_first_deadline",
+      "period": {
+        "kind": "academic_year",
+        "academic_year": "2026/27"
+      },
+      "checked_on": "2027-01-01",
+      "note": "Исторический результат группы, не требование 2028/29."
+    },
+    {
+      "id": "uc3m-mathcomp-leganes.tuition",
+      "program_id": "uc3m-mathcomp-leganes",
+      "field": "tuition",
+      "value": "7714.20",
+      "unit": "EUR",
+      "source_id": "uc3m.fees",
+      "locator": "Enrollment fees for International Students 2026/27: type listed for this degree; total price of 60 credits, first enrolment",
+      "scope": "non_EU_without_resident_status_first_enrolment_60ECTS",
+      "period": {
+        "kind": "academic_year",
+        "academic_year": "2026/27"
+      },
+      "checked_on": "2027-01-01",
+      "note": "Без административного сбора, страхования и открытия дела. Категорию абитуриента нужно подтвердить."
+    },
+    {
+      "id": "uc3m-mathcomp-leganes.exam_answer_language",
+      "program_id": "uc3m-mathcomp-leganes",
+      "field": "exam_answer_language",
+      "value": "Spanish",
+      "unit": "language",
+      "source_id": "uned.subjects",
+      "locator": "PCE 2027: language of answers; foreign language test exception",
+      "scope": "ordinary_PCE_non_foreign_language",
+      "period": {
+        "kind": "exam_year",
+        "exam_year": 2027,
+        "academic_year": null
+      },
+      "checked_on": "2027-01-01",
+      "note": "Только PCE 2027; не правило IE/UEM, не язык обучения и не подтверждение PCE 2028."
+    },
+    {
+      "id": "uc3m-internet-cyber-leganes.duration_years",
+      "program_id": "uc3m-internet-cyber-leganes",
+      "field": "duration_years",
+      "value": 4,
+      "unit": "years",
+      "source_id": "program.uc3m-internet-cyber-leganes",
+      "locator": "Degree header and campus language notes",
+      "scope": "program",
+      "period": {
+        "kind": "undated_profile",
+        "academic_year": null
+      },
+      "checked_on": "2027-01-01"
+    },
+    {
+      "id": "uc3m-internet-cyber-leganes.ects",
+      "program_id": "uc3m-internet-cyber-leganes",
+      "field": "ects",
+      "value": 240,
+      "unit": "ECTS",
+      "source_id": "program.uc3m-internet-cyber-leganes",
+      "locator": "Degree header and campus language notes",
+      "scope": "program",
+      "period": {
+        "kind": "undated_profile",
+        "academic_year": null
+      },
+      "checked_on": "2027-01-01"
+    },
+    {
+      "id": "uc3m-internet-cyber-leganes.teaching_language",
+      "program_id": "uc3m-internet-cyber-leganes",
+      "field": "teaching_language",
+      "value": "Bilingual",
+      "unit": "track",
+      "source_id": "program.uc3m-internet-cyber-leganes",
+      "locator": "Degree header and campus language notes",
+      "scope": "chosen_track",
+      "period": {
+        "kind": "undated_profile",
+        "academic_year": null
+      },
+      "checked_on": "2027-01-01"
+    },
+    {
+      "id": "uc3m-internet-cyber-leganes.campus",
+      "program_id": "uc3m-internet-cyber-leganes",
+      "field": "campus",
+      "value": "Leganés",
+      "unit": "location",
+      "source_id": "program.uc3m-internet-cyber-leganes",
+      "locator": "Degree header and campus language notes",
+      "scope": "program",
+      "period": {
+        "kind": "undated_profile",
+        "academic_year": null
+      },
+      "checked_on": "2027-01-01"
+    },
+    {
+      "id": "uc3m-internet-cyber-leganes.historical_cutoff",
+      "program_id": "uc3m-internet-cyber-leganes",
+      "field": "historical_cutoff",
+      "value": "9.789",
+      "unit": "points_out_of_14",
+      "source_id": "uc3m.cutoffs",
+      "locator": "Table: code 521, group 1, first deadline",
+      "scope": "group_1_first_deadline",
+      "period": {
+        "kind": "academic_year",
+        "academic_year": "2026/27"
+      },
+      "checked_on": "2027-01-01",
+      "note": "Исторический результат группы, не требование 2028/29."
+    },
+    {
+      "id": "uc3m-internet-cyber-leganes.tuition",
+      "program_id": "uc3m-internet-cyber-leganes",
+      "field": "tuition",
+      "value": "7714.20",
+      "unit": "EUR",
+      "source_id": "uc3m.fees",
+      "locator": "Enrollment fees for International Students 2026/27: type listed for this degree; total price of 60 credits, first enrolment",
+      "scope": "non_EU_without_resident_status_first_enrolment_60ECTS",
+      "period": {
+        "kind": "academic_year",
+        "academic_year": "2026/27"
+      },
+      "checked_on": "2027-01-01",
+      "note": "Без административного сбора, страхования и открытия дела. Категорию абитуриента нужно подтвердить."
+    },
+    {
+      "id": "uc3m-internet-cyber-leganes.exam_answer_language",
+      "program_id": "uc3m-internet-cyber-leganes",
+      "field": "exam_answer_language",
+      "value": "Spanish",
+      "unit": "language",
+      "source_id": "uned.subjects",
+      "locator": "PCE 2027: language of answers; foreign language test exception",
+      "scope": "ordinary_PCE_non_foreign_language",
+      "period": {
+        "kind": "exam_year",
+        "exam_year": 2027,
+        "academic_year": null
+      },
+      "checked_on": "2027-01-01",
+      "note": "Только PCE 2027; не правило IE/UEM, не язык обучения и не подтверждение PCE 2028."
+    },
+    {
+      "id": "ie-csai.duration_years",
+      "program_id": "ie-csai",
+      "field": "duration_years",
+      "value": 4,
+      "unit": "years",
+      "source_id": "program.ie-csai",
+      "locator": "Programme overview: duration, language, location",
+      "scope": "program",
+      "period": {
+        "kind": "undated_profile",
+        "academic_year": null
+      },
+      "checked_on": "2027-01-01"
+    },
+    {
+      "id": "ie-csai.teaching_language",
+      "program_id": "ie-csai",
+      "field": "teaching_language",
+      "value": "English",
+      "unit": "track",
+      "source_id": "program.ie-csai",
+      "locator": "Programme overview: duration, language, location",
+      "scope": "chosen_track",
+      "period": {
+        "kind": "undated_profile",
+        "academic_year": null
+      },
+      "checked_on": "2027-01-01"
+    },
+    {
+      "id": "ie-csai.campus",
+      "program_id": "ie-csai",
+      "field": "campus",
+      "value": "Madrid / Segovia",
+      "unit": "location",
+      "source_id": "program.ie-csai",
+      "locator": "Programme overview: duration, language, location",
+      "scope": "program",
+      "period": {
+        "kind": "undated_profile",
+        "academic_year": null
+      },
+      "checked_on": "2027-01-01"
+    },
+    {
+      "id": "ie-csai.tuition",
+      "program_id": "ie-csai",
+      "field": "tuition",
+      "value": "27300.00",
+      "unit": "EUR",
+      "source_id": "fees.ie-csai",
+      "locator": "Tuition 2027–2028: first year, tuition can adjust annually",
+      "scope": "year_1_tuition_only",
+      "period": {
+        "kind": "academic_year",
+        "academic_year": "2027/28"
+      },
+      "checked_on": "2027-01-01"
+    },
+    {
+      "id": "ie-csai.application_deadline",
+      "program_id": "ie-csai",
+      "field": "application_deadline",
+      "value": "2027-09-17",
+      "unit": "local_calendar_date",
+      "source_id": "ie.rounds",
+      "locator": "Admissions Calendar: explicit 2028–2029 paragraph; FAQ: all undergraduate degrees",
+      "scope": "early_round_only",
+      "period": {
+        "kind": "academic_year",
+        "academic_year": "2028/29"
+      },
+      "checked_on": "2027-01-01",
+      "note": "Ранний раунд, а не окончание всего приёма. Час закрытия не указан."
+    },
+    {
+      "id": "ie-data-business.duration_years",
+      "program_id": "ie-data-business",
+      "field": "duration_years",
+      "value": 4,
+      "unit": "years",
+      "source_id": "program.ie-data-business",
+      "locator": "Programme overview: duration, language, location",
+      "scope": "program",
+      "period": {
+        "kind": "undated_profile",
+        "academic_year": null
+      },
+      "checked_on": "2027-01-01"
+    },
+    {
+      "id": "ie-data-business.teaching_language",
+      "program_id": "ie-data-business",
+      "field": "teaching_language",
+      "value": "English",
+      "unit": "track",
+      "source_id": "program.ie-data-business",
+      "locator": "Programme overview: duration, language, location",
+      "scope": "chosen_track",
+      "period": {
+        "kind": "undated_profile",
+        "academic_year": null
+      },
+      "checked_on": "2027-01-01"
+    },
+    {
+      "id": "ie-data-business.campus",
+      "program_id": "ie-data-business",
+      "field": "campus",
+      "value": "Madrid / Segovia",
+      "unit": "location",
+      "source_id": "program.ie-data-business",
+      "locator": "Programme overview: duration, language, location",
+      "scope": "program",
+      "period": {
+        "kind": "undated_profile",
+        "academic_year": null
+      },
+      "checked_on": "2027-01-01"
+    },
+    {
+      "id": "ie-data-business.tuition",
+      "program_id": "ie-data-business",
+      "field": "tuition",
+      "value": "27300.00",
+      "unit": "EUR",
+      "source_id": "fees.ie-data-business",
+      "locator": "Tuition 2027–2028: first year, tuition can adjust annually",
+      "scope": "year_1_tuition_only",
+      "period": {
+        "kind": "academic_year",
+        "academic_year": "2027/28"
+      },
+      "checked_on": "2027-01-01"
+    },
+    {
+      "id": "ie-data-business.application_deadline",
+      "program_id": "ie-data-business",
+      "field": "application_deadline",
+      "value": "2027-09-17",
+      "unit": "local_calendar_date",
+      "source_id": "ie.rounds",
+      "locator": "Admissions Calendar: explicit 2028–2029 paragraph; FAQ: all undergraduate degrees",
+      "scope": "early_round_only",
+      "period": {
+        "kind": "academic_year",
+        "academic_year": "2028/29"
+      },
+      "checked_on": "2027-01-01",
+      "note": "Ранний раунд, а не окончание всего приёма. Час закрытия не указан."
+    },
+    {
+      "id": "uem-cyber-english.duration_years",
+      "program_id": "uem-cyber-english",
+      "field": "duration_years",
+      "value": 4,
+      "unit": "years",
+      "source_id": "program.uem-cyber-english",
+      "locator": "Summary; Start September 2027",
+      "scope": "program",
+      "period": {
+        "kind": "academic_year",
+        "academic_year": "2027/28"
+      },
+      "checked_on": "2027-01-01"
+    },
+    {
+      "id": "uem-cyber-english.ects",
+      "program_id": "uem-cyber-english",
+      "field": "ects",
+      "value": 240,
+      "unit": "ECTS",
+      "source_id": "program.uem-cyber-english",
+      "locator": "Summary; Start September 2027",
+      "scope": "program",
+      "period": {
+        "kind": "academic_year",
+        "academic_year": "2027/28"
+      },
+      "checked_on": "2027-01-01"
+    },
+    {
+      "id": "uem-cyber-english.teaching_language",
+      "program_id": "uem-cyber-english",
+      "field": "teaching_language",
+      "value": "English track",
+      "unit": "track",
+      "source_id": "program.uem-cyber-english",
+      "locator": "Summary; Start September 2027",
+      "scope": "chosen_track",
+      "period": {
+        "kind": "academic_year",
+        "academic_year": "2027/28"
+      },
+      "checked_on": "2027-01-01"
+    },
+    {
+      "id": "uem-cyber-english.campus",
+      "program_id": "uem-cyber-english",
+      "field": "campus",
+      "value": "Villaviciosa de Odón",
+      "unit": "location",
+      "source_id": "program.uem-cyber-english",
+      "locator": "Summary; Start September 2027",
+      "scope": "program",
+      "period": {
+        "kind": "academic_year",
+        "academic_year": "2027/28"
+      },
+      "checked_on": "2027-01-01"
+    },
+    {
+      "id": "uem-cyber-english.places",
+      "program_id": "uem-cyber-english",
+      "field": "places",
+      "value": 60,
+      "unit": "places",
+      "source_id": "program.uem-cyber-english",
+      "locator": "Number of places for incoming students",
+      "scope": "whole_degree",
+      "period": {
+        "kind": "undated_profile",
+        "academic_year": null
+      },
+      "checked_on": "2027-01-01",
+      "note": "Университет не указал квоту именно английской группы и год для числа мест."
+    },
+    {
+      "id": "uem-computer-english.duration_years",
+      "program_id": "uem-computer-english",
+      "field": "duration_years",
+      "value": 4,
+      "unit": "years",
+      "source_id": "program.uem-computer-english",
+      "locator": "Summary; Start September 2027",
+      "scope": "program",
+      "period": {
+        "kind": "academic_year",
+        "academic_year": "2027/28"
+      },
+      "checked_on": "2027-01-01"
+    },
+    {
+      "id": "uem-computer-english.ects",
+      "program_id": "uem-computer-english",
+      "field": "ects",
+      "value": 240,
+      "unit": "ECTS",
+      "source_id": "program.uem-computer-english",
+      "locator": "Summary; Start September 2027",
+      "scope": "program",
+      "period": {
+        "kind": "academic_year",
+        "academic_year": "2027/28"
+      },
+      "checked_on": "2027-01-01"
+    },
+    {
+      "id": "uem-computer-english.teaching_language",
+      "program_id": "uem-computer-english",
+      "field": "teaching_language",
+      "value": "English track",
+      "unit": "track",
+      "source_id": "program.uem-computer-english",
+      "locator": "Summary; Start September 2027",
+      "scope": "chosen_track",
+      "period": {
+        "kind": "academic_year",
+        "academic_year": "2027/28"
+      },
+      "checked_on": "2027-01-01"
+    },
+    {
+      "id": "uem-computer-english.campus",
+      "program_id": "uem-computer-english",
+      "field": "campus",
+      "value": "Villaviciosa de Odón",
+      "unit": "location",
+      "source_id": "program.uem-computer-english",
+      "locator": "Summary; Start September 2027",
+      "scope": "program",
+      "period": {
+        "kind": "academic_year",
+        "academic_year": "2027/28"
+      },
+      "checked_on": "2027-01-01"
+    },
+    {
+      "id": "uem-computer-english.places",
+      "program_id": "uem-computer-english",
+      "field": "places",
+      "value": 80,
+      "unit": "places",
+      "source_id": "program.uem-computer-english",
+      "locator": "Number of places for incoming students",
+      "scope": "whole_degree",
+      "period": {
+        "kind": "undated_profile",
+        "academic_year": null
+      },
+      "checked_on": "2027-01-01",
+      "note": "Университет не указал квоту именно английской группы и год для числа мест."
+    }
+  ],
+  "absence_policy": "No observation means not verified here, not zero, not proof of non-publication. Dated cohorts and exam years do not carry over. No manual notes or score events are seeded."
+}
