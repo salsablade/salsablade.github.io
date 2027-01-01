@@ -1,0 +1,3 @@
+Chess practice positions: Lichess Open Database (https://database.lichess.org/#puzzles), CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/).
+Source puzzle links and ratings are provided in Personal OS. Russian instructional text and curated training trees are project-authored.
+Chess move validation: chess.js 1.4.0, BSD-2-Clause; see chess-js-LICENSE.txt.
