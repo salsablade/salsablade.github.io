@@ -6,6 +6,52 @@ from urllib.request import Request,urlopen,build_opener,HTTPRedirectHandler
 from html.parser import HTMLParser
 import xml.etree.ElementTree as ET
 
+from datetime import datetime, time, timedelta, timezone
+from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
+try:
+    MOSCOW = ZoneInfo("Europe/Moscow")
+except ZoneInfoNotFoundError:
+    # Windows may omit IANA tzdata. Moscow uses UTC+03:00 year-round at this release.
+    MOSCOW = timezone(timedelta(hours=3), "Europe/Moscow")
+
+def window(now):
+    current=datetime.fromtimestamp(now,MOSCOW).date()
+    start=datetime.combine(current-timedelta(days=2),time.min,MOSCOW)
+    end=datetime.combine(current+timedelta(days=1),time.min,MOSCOW)
+    return int(start.timestamp()),int(end.timestamp())
+
+def dates(now):
+    current=datetime.fromtimestamp(now,MOSCOW).date()
+    return [(current-timedelta(days=i)).isoformat() for i in range(3)]
+
+def date_key(timestamp):
+    return datetime.fromtimestamp(timestamp,MOSCOW).date().isoformat()
+
+def within(timestamp,now):
+    try:
+        v=int(timestamp);start,end=window(now)
+        return start<=v<end and v<=now
+    except (TypeError,ValueError,OverflowError,OSError):
+        return False
+
+def main_by_day(items,now,priority):
+    """Top story per source and recently published stories, independently for each day."""
+    # All stories remain present in the uncurated feed; no arbitrary storage cap.
+    result=[]
+    for day in dates(now):
+        rows=[r for r in items if within(r.get("published"),now) and date_key(int(r["published"]))==day]
+        if not rows:continue
+        from datetime import date
+        edge=min(now,int(datetime.combine(date.fromisoformat(day)+timedelta(days=1),time.min,MOSCOW).timestamp()))
+        rank=lambda r:int(r["published"])+priority.get(r["source"],0)*1800
+        first={}
+        for row in sorted(rows,key=rank,reverse=True):first.setdefault(row["source"],row)
+        featured={r["id"]:r for r in first.values()}
+        for row in rows:
+            if int(row["published"])>=edge-14400:featured[row["id"]]=row
+        result.extend(sorted(featured.values(),key=lambda r:(-int(r["published"]),str(r["id"]))))
+    return result
+
 FEEDS=[
  ("РБК","https://rssexport.rbc.ru/rbcnews/news/30/full.rss","Россия и мир",("rbc.ru",),4),
  ("ТАСС","https://tass.ru/rss/v2.xml","События",("tass.ru",),2),
@@ -50,7 +96,7 @@ def parse_time(s,now):
         except (ValueError,TypeError):d=dt.datetime.fromisoformat(s.replace("Z","+00:00"))
         if not d or d.tzinfo is None:return None
         timestamp=int(d.timestamp())
-        return timestamp if 0<timestamp<=now+300 else None
+        return timestamp if 0<timestamp<=now else None
     except (ValueError,OverflowError,OSError,TypeError):return None
 def parse(body,feed,now):
     if len(body)>LIMIT or re.search(br"<!\s*(DOCTYPE|ENTITY)",body,re.I):raise ValueError("unsupported XML")
@@ -58,7 +104,7 @@ def parse(body,feed,now):
     name,_,category,domains,_=feed
     entries=[x for x in root.iter() if tag(x) in ("item","entry")]
     records=[]
-    for item in entries[:100]:
+    for item in entries:
         title=plain(field(item,"title"),240)
         url=field(item,"link")
         if not url:
@@ -94,7 +140,7 @@ def write(path,payload):
 def iso(t):return dt.datetime.fromtimestamp(t,dt.timezone.utc).isoformat()
 def valid_existing(row,now):
     try:
-        return type(row["id"]) is int and 0<row["id"]<2**53 and 0<int(row["published"])<=now+300 and row["source"] in DOMAINS and allowed(row["url"],DOMAINS[row["source"]]) and bool(row["title"].strip())
+        return type(row["id"]) is int and 0<row["id"]<2**53 and 0<int(row["published"])<=now and row["source"] in DOMAINS and allowed(row["url"],DOMAINS[row["source"]]) and bool(row["title"].strip())
     except (KeyError,ValueError,TypeError,AttributeError):return False
 def signature(t):return re.sub(r"[\W_]+"," ",t.casefold()).strip()
 def stable_id(url,used):
@@ -106,46 +152,45 @@ def snapshot(folder,results,now):
     old=read(folder/"news.json",[]);oldmain=read(folder/"main.json",[])
     former=read(folder/"sources.json",[]);prev_meta=read(folder/"news-meta.json",{})
     seen={};successes=[]
-    # Stable IDs preserve readers and cached translations; no database used.
     previous={r["url"]:r for r in old if valid_existing(r,now)}
     used={r["id"]:r["url"] for r in previous.values()}
     for feed,(items,status) in zip(FEEDS,results):
         if items:successes.append(feed[0])
-        else:continue
         for item in items:
-            olditem=previous.get(item["url"])
-            item={**item,"id":olditem["id"] if olditem else stable_id(item["url"],used)}
-            old=seen.get(item["url"])
-            if old is None or int(item["published"])>int(old["published"]):seen[item["url"]]=item
+            if not within(item.get("published"),now):continue
+            original=previous.get(item["url"])
+            item={**item,"id":original["id"] if original else stable_id(item["url"],used)}
+            previous_seen=seen.get(item["url"])
+            if previous_seen is None or int(item["published"])>int(previous_seen["published"]):seen[item["url"]]=item
     all_items=sorted([*seen.values(),*(v for k,v in previous.items() if k not in seen)],key=lambda r:(-int(r["published"]),r["url"]))
     filtered=[];titles=set()
     for entry in all_items:
-        title=signature(entry["title"])
+        if not within(entry.get("published"),now):continue
+        # Keep distinct publications on different calendar dates.
+        title=(date_key(int(entry["published"])),signature(entry["title"]))
         if title in titles:continue
         titles.add(title);filtered.append({k:entry[k] for k in ("id","title","url","published","summary","category","source")})
-        if len(filtered)>=500:break
-    if successes and filtered:
-        recent=[r for r in filtered if int(r["published"])>=now-86400]
-        main=recent[:150] if recent else filtered[:10]
-        # Cached translations are keyed by ID; discard any whose original title/summary changed.
-        translations_path=folder/"ru.json"
-        if translations_path.is_file():
-            old_translations=read(translations_path,{})
-            retained={str(r["id"]) for r in filtered if r["url"] in previous
-                      and r["title"]==previous[r["url"]]["title"] and r["summary"]==previous[r["url"]].get("summary","")}
-            translations={k:v for k,v in old_translations.items() if k in retained}
-            if translations!=old_translations:write(translations_path,translations)
-        write(folder/"news.json",filtered);write(folder/"main.json",main)
-    else:
-        # On total source failure preserve both previous news files byte-for-byte.
-        main=oldmain;filtered=list(previous.values())
+    priority={f[0]:f[4] for f in FEEDS}
+    main=main_by_day(filtered,now,priority)
+    # Expire only the active three-day snapshots, even when every source fails.
+    # Existing public Git history is not rewritten; no local database touched.
+    translations_path=folder/"ru.json"
+    if translations_path.is_file():
+        old_translations=read(translations_path,{})
+        retained={str(r["id"]) for r in filtered if r["url"] in previous
+                  and r["title"]==previous[r["url"]]["title"] and r["summary"]==previous[r["url"]].get("summary","")}
+        translations={k:v for k,v in old_translations.items() if k in retained}
+        if translations!=old_translations:write(translations_path,translations)
+    if old!=filtered or not (folder/"news.json").exists():write(folder/"news.json",filtered)
+    if oldmain!=main or not (folder/"main.json").exists():write(folder/"main.json",main)
     published=max((int(r["published"]) for r in filtered),default=None)
     statuses=[]
     for ix,(feed,(items,status)) in enumerate(zip(FEEDS,results),1):
         previous_source=next((s for s in former if s.get("name")==feed[0]),{})
         statuses.append(dict(id=previous_source.get("id",ix),categories_id=previous_source.get("categories_id",ix),name=feed[0],url=feed[1],category=feed[2],status=status))
     write(folder/"sources.json",statuses)
-    meta={"schema":1,"checked_at":iso(now),"last_success_at":iso(now) if successes else prev_meta.get("last_success_at"),"latest_published_at":iso(published) if published else None,"successful_sources":len(successes),"total_sources":len(FEEDS)}
+    start,end=window(now)
+    meta={"schema":2,"timezone":"Europe/Moscow","window_start":iso(start),"window_end":iso(end),"calendar_days":dates(now),"checked_at":iso(now),"last_success_at":iso(now) if successes else prev_meta.get("last_success_at"),"latest_published_at":iso(published) if published else None,"successful_sources":len(successes),"total_sources":len(FEEDS)}
     write(folder/"news-meta.json",meta)
     return meta
 def main():
