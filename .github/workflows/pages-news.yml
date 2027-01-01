@@ -1,0 +1,69 @@
+name: Refresh public news and deploy Pages
+on:
+  schedule:
+    - cron: '17 4 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+concurrency:
+  group: personal-os-pages
+  cancel-in-progress: false
+jobs:
+  refresh-and-package:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    permissions:
+      contents: write
+      pages: read
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: main
+      - name: Refresh only public RSS data
+        run: python3 .github/news/refresh.py --data data
+      - name: Persist last-good public news
+        shell: bash
+        run: |
+          set -euo pipefail
+          git add -- data/news.json data/main.json data/sources.json data/news-meta.json data/ru.json
+          if ! git diff --cached --quiet; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -m "Refresh public RSS snapshots"
+            git push origin HEAD:main
+          fi
+          # Never publish an obsolete app release if the owner pushed concurrently.
+          test "$(git rev-parse HEAD)" = "$(git ls-remote origin refs/heads/main | cut -f1)"
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
+      - name: Copy only the existing public site
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir _site
+          cp index.html .nojekyll _site/
+          for directory in assets data admissions pce; do
+            test ! -L "$directory"
+            test -z "$(find "$directory" -type l -print -quit)"
+            cp -R "$directory" _site/
+          done
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: _site
+  deploy:
+    needs: refresh-and-package
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
